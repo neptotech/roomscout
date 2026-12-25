@@ -162,7 +162,7 @@ def main():
         Line2D([], [], color='k', label='path driven'),
     ], loc='lower center', ncol=3, fontsize=9)
     fig.tight_layout(rect=(0, 0.06, 1, 1))
-    fig.savefig(a.o, dpi=90)
+    fig.savefig(a.o, dpi=90, bbox_inches='tight')
     print('wrote', a.o)
 
 

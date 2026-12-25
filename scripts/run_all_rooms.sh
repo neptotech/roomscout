@@ -32,4 +32,7 @@ echo; echo "=== Analysis -> $REPORT ==="
 python3 "$TEST/run_report.py" $RUNS -o "$REPORT"
 python3 "$TEST/reach_report.py" $RUNS -o "$REPORT/rule_boundaries.png"
 for R in $RUNS; do cp "$R"/*.mp4 "$REPORT/" 2>/dev/null; done
+for R in $RUNS; do
+  python3 -c "import json,sys; s=json.load(open(sys.argv[1])); print('%-28s %s  %.1f%%  objects %.3f m  fixed %.3f m' % (sys.argv[2], s['verdict'], s['true_coverage_pct'], s['min_clearance_foreign'], s['min_clearance_fixed']))" "$R/clearance_summary.json" "$(basename "$R")" 2>/dev/null
+done
 echo "open $REPORT"

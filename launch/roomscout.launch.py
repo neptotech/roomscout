@@ -98,12 +98,13 @@ def setup(context):
     shutdown = [LogInfo(msg='RoomScout finished, closing everything'),
                 EmitEvent(event=Shutdown(reason='mission done'))]
     if LaunchConfiguration('report').perform(context).lower() == 'true':
-        # After the mission has saved everything: overview/map/timeline PNGs and the
-        # run video, written into the run folder. Ground truth is only read here.
+        # After the mission has saved everything: overview/map/timeline/rule-boundary
+        # PNGs and the run video, written into the run folder. Ground truth is only read here.
         tools = os.path.join(share, 'tools')
         cmd = ('while [ ! -f "{d}/mission_report.json" ]; do sleep 2; done; sleep 3; '
                'echo "making the run report and video in {d} ..."; '
                'python3 {t}/run_report.py "{d}" -o "{d}"; '
+               'python3 {t}/reach_report.py "{d}" -o "{d}/rule_boundaries.png"; '
                'python3 {t}/run_video.py "{d}"; echo "report done: {d}"')
         cmd = cmd.format(d=run_dir, t=tools)
         report = ExecuteProcess(cmd=['bash', '-c', cmd], output='screen')

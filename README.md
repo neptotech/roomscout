@@ -85,7 +85,7 @@ and closes everything. Nothing else has to be started.
 | `x`, `y`, `yaw` | from seed | optional fixed start pose (world frame) |
 | `lidar_noise` | `0.01` | LiDAR range noise standard deviation (m) |
 | `exit_when_done` | `true` | close everything once the map and report are saved (`false` keeps the windows open) |
-| `report` | `true` | write `overview.png`, map/timeline PNGs and the run MP4 into the run folder |
+| `report` | `true` | write `overview.png`, `rule_boundaries.png`, map/timeline PNGs and the run MP4 into the run folder |
 | `output_dir` | `~/roomscout_maps` | maps, reports and clearance logs |
 | `document` | `true` | save `tf_tree.pdf`, `node_graph.png`, `nodes.txt`, `topics.txt` in the run folder |
 | `graph` | `false` | also open the live rqt_graph window |
@@ -102,16 +102,17 @@ GUI=true ./scripts/run_all_rooms.sh 42    # with Gazebo and RViz windows
 
 ```bash
 git clone https://github.com/neptotech/roomscout.git roomscout && cd roomscout
-docker build -t roomscout:jazzy .                    # first build downloads ~3 GB (ROS + Gazebo)
-./docker/run.sh world:=kitchen seed:=1               # Gazebo + RViz on your screen (X11)
-HEADLESS=1 ./docker/run.sh world:=baby_room seed:=5  # no windows
+docker build -t roomscout:jazzy .          # first build downloads ~3 GB (ROS + Gazebo)
+./docker/run.sh                            # all four rooms, seed 42, then the combined report
+./docker/run.sh 7                          # all four rooms, seed 7
+./docker/run.sh world:=kitchen seed:=1     # a single room
 ```
 
-The image starts the full solution on its own (`CMD` is the launch command above), so
-`docker run roomscout:jazzy` alone maps the default room. `docker/run.sh` adds your X11 screen
-for the Gazebo and RViz windows (it falls back to headless when there is no `$DISPLAY`) and
-mounts `runs/` inside the cloned repo (or `$RUNS_DIR`), where maps, reports and videos end up,
-owned by you. Nothing is written to your home folder.
+`docker/run.sh` passes your X11 screen into the container, so Gazebo and RViz (with the saved
+config) open on their own for every room. Results go to `runs/` inside the cloned repo (or
+`$RUNS_DIR`), owned by you; nothing is written to your home folder. Each room gets its own
+folder, and the all-rooms run adds `runs/report_seed<N>_<time>/` with the 4-room
+`overview.png`, `rule_boundaries.png` and the videos.
 
 ## What happens in a run
 
