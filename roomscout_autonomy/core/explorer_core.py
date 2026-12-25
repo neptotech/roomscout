@@ -179,14 +179,23 @@ class ExplorerCore:
         cells = self.foreign.cells()
         new = furniture_legs(cells, is_free=grid_free_fn(self.grid, i.res, i.ox, i.oy, i.w, i.h),
                              is_open=grid_open_fn(self.grid, i.res, i.ox, i.oy, i.w, i.h))
-        keep = [p for p in self.leg_posts
-                if len(cells) and near_any([p[0]], [p[1]], cells, 0.05)[0]]
+        keep = [p for p in self.leg_posts if self._still_post(p, cells)]
         for p in new:
             if not keep or not near_any([p[0]], [p[1]], np.array(keep), 0.04)[0]:
                 keep.append((float(p[0]), float(p[1])))
         if len(keep) != len(self.leg_posts):
             self.legs_version += 1
         self.leg_posts = keep
+
+    @staticmethod
+    def _still_post(p, cells, ring=0.12, thin=0.04):
+        """A leg stays a leg only while its hits are still a thin isolated post (a toy seen
+        from more sides grows and drops out)."""
+        if not len(cells):
+            return False
+        d = np.hypot(cells[:, 0] - p[0], cells[:, 1] - p[1])
+        near = d <= ring
+        return bool(near.any() and (d[near] <= thin).all())
 
     def process_scan(self, ranges, angle_min, angle_inc, rmin, rmax, lidar_pose):
         """lidar_pose: (x, y, yaw) of the LiDAR in the map frame. Also caches scan points in the

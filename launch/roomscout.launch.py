@@ -105,6 +105,7 @@ def setup(context):
                'echo "making the run report and video in {d} ..."; '
                'python3 {t}/run_report.py "{d}" -o "{d}"; '
                'python3 {t}/reach_report.py "{d}" -o "{d}/rule_boundaries.png"; '
+               'echo "rendering the run video, about a minute; the windows close after it"; '
                'python3 {t}/run_video.py "{d}"; echo "report done: {d}"')
         cmd = cmd.format(d=run_dir, t=tools)
         report = ExecuteProcess(cmd=['bash', '-c', cmd], output='screen')

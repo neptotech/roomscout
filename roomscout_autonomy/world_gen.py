@@ -147,8 +147,8 @@ def room_bedroom():
         # 0.70 m gap between bed and west wall
         'bed': [box(1.5, 3.5, 1.6, 2.0, 0, 0.55, color='bed')],
         'wardrobe': [box(W - 0.3, 3.4, 0.6, 1.2, 0, 2.0, color='wood')],
-        'study_table': legged_table(3.2, 0.3, 1.2, 0.6, 0.75),
-        'chair': chair(3.2, 0.9, yaw=math.pi / 2),
+        'study_table': legged_table(3.2, 0.9, 1.2, 0.6, 0.75),   # 0.6 m from the wall
+        'chair': chair(3.2, 1.5, yaw=math.pi / 2),
     }
     return dict(name='bedroom', W=W, L=L, walls=walls, furniture=furniture,
                 floor=[(0, 0, W, L)], n_obj=(5, 8), keepout=[(0.0, 2.4, 0.7, L)])
@@ -265,6 +265,9 @@ def generate(world, seed):
         raise RuntimeError('no free space for the robot, try another seed')
     sizes = ndimage.sum(free_nav, lab, index=np.arange(1, n + 1))
     big = lab == (int(np.argmax(sizes)) + 1)
+    # never start under a table or chair top
+    tops = [p for p in fixed_prims if p['type'] == 'box' and p['z0'] > 0.3]
+    big &= ~footprint_mask(tops, xs, ys, 0.15)
     start_ok = big & (d_fixed >= 0.55) & (d_obj >= 0.7)
     if not start_ok.any():
         # most open cells of the region

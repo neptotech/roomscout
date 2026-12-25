@@ -387,9 +387,11 @@ def main():
         ax.set_xticks([])
         ax.set_yticks([])
         broken = run_min_f < R.CLEAR_FOREIGN or run_min_x < R.CLEAR_FIXED
-        ax.text(0.01, 0.99, 'TRUE clearance now: object %.3f m  wall/furniture %.3f m\n'
-                'minimum so far:   object %.3f m  wall/furniture %.3f m\n'
-                'rules (30 cm / 10 cm): %s'
+        ax.text(0.01, 0.99, 'GROUND TRUTH, chassis edge to:   toy (>= 0.30)   '
+                'wall/furniture (>= 0.10)\n'
+                'now                               %.3f m         %.3f m\n'
+                'closest so far                    %.3f m         %.3f m\n'
+                'rules: %s'
                 % (mf, mx, run_min_f, run_min_x, 'BROKEN' if broken else 'kept'),
                 transform=ax.transAxes, va='top', fontsize=8, family='monospace',
                 color='red' if broken else 'k', bbox=dict(fc='w', alpha=0.8, lw=0))

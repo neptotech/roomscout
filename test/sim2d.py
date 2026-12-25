@@ -221,7 +221,7 @@ def run(world, seed, time_limit=600.0, png=None, verbose=False):
                   failed=ex.goals_failed, plan_s=round(plan_time, 2),
                   driven=round(driven, 1), goal_changes=ex.goal_changes,
                   cov_int=round(cov_int, 3), miss_int=round(miss_int, 2),
-                  legs=len(legs), leg_fp=leg_fp)
+                  legs=len(legs), leg_fp=leg_fp, leg_posts=legs.round(3).tolist())
     if png:
         draw(png, man, mapper, g, traj, ex, result)
     return result
