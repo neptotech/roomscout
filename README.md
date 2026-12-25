@@ -63,7 +63,7 @@ sudo apt install ros-jazzy-ros-gz ros-jazzy-slam-toolbox ros-jazzy-nav2-map-serv
      ros-jazzy-turtlebot3-description ros-jazzy-xacro ros-jazzy-rqt-graph \
      ros-jazzy-tf2-tools python3-scipy python3-matplotlib ffmpeg
 mkdir -p ~/roomscout_ws/src && cd ~/roomscout_ws/src
-git clone <this repo> roomscout_autonomy
+git clone https://github.com/neptotech/roomscout.git roomscout_autonomy
 cd ~/roomscout_ws
 source /opt/ros/jazzy/setup.bash
 colcon build --symlink-install
@@ -98,11 +98,11 @@ one after another (headless unless `GUI=true`), then builds a report with a vide
 GUI=true ./scripts/run_all_rooms.sh 42    # with Gazebo and RViz windows
 ```
 
-### Docker
+### Docker (any Linux with Docker, nothing else needed)
 
 ```bash
-cd ~/roomscout_ws/src/roomscout_autonomy
-docker build -t roomscout:jazzy .
+git clone https://github.com/neptotech/roomscout.git roomscout && cd roomscout
+docker build -t roomscout:jazzy .                    # first build downloads ~3 GB (ROS + Gazebo)
 ./docker/run.sh world:=kitchen seed:=1               # Gazebo + RViz on your screen (X11)
 HEADLESS=1 ./docker/run.sh world:=baby_room seed:=5  # no windows
 ```
@@ -110,7 +110,8 @@ HEADLESS=1 ./docker/run.sh world:=baby_room seed:=5  # no windows
 The image starts the full solution on its own (`CMD` is the launch command above), so
 `docker run roomscout:jazzy` alone maps the default room. `docker/run.sh` adds your X11 screen
 for the Gazebo and RViz windows (it falls back to headless when there is no `$DISPLAY`) and
-mounts `~/roomscout_maps`, where maps and logs end up on the host.
+mounts `runs/` inside the cloned repo (or `$RUNS_DIR`), where maps, reports and videos end up,
+owned by you. Nothing is written to your home folder.
 
 ## What happens in a run
 
@@ -130,7 +131,7 @@ mounts `~/roomscout_maps`, where maps and logs end up on the host.
 8. The overview image and the run video are rendered into the run folder (about a minute),
    then everything closes.
 
-Each run writes `~/roomscout_maps/<room>_seed<N>_<time>/`:
+Each run writes `<output_dir>/<room>_seed<N>_<time>/` (`runs/` with Docker):
 
 | File | Content |
 |---|---|
