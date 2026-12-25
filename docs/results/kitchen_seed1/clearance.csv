@@ -1,0 +1,12 @@
+object,class,limit_m,min_clearance_m,at_time_s,ok,seconds_below_limit
+walls,fixed,0.1,0.5983,38.052,True,0.0
+counter_west,fixed,0.1,0.3404,98.928,True,0.0
+counter_north,fixed,0.1,0.2421,29.736,True,0.0
+island,fixed,0.1,0.2149,89.784,True,0.0
+stool_1,fixed,0.1,0.1549,75.456,True,0.0
+stool_2,fixed,0.1,0.1485,68.508,True,0.0
+stool_3,fixed,0.1,0.2335,16.524,True,0.0
+toy_block_0,foreign,0.3,0.5095,86.076,True,0.0
+toy_block_1,foreign,0.3,0.5165,24.912,True,0.0
+toy_truck_2,foreign,0.3,1.0125,25.344,True,0.0
+ball_3,foreign,0.3,0.3205,79.524,True,0.0

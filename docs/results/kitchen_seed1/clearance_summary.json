@@ -1,0 +1,14 @@
+{
+ "world": "kitchen",
+ "seed": 1,
+ "min_clearance_foreign": 0.32,
+ "min_clearance_fixed": 0.148,
+ "foreign_rule_ok": true,
+ "fixed_rule_ok": true,
+ "collision": null,
+ "violation_seconds": {},
+ "rule_break": null,
+ "verdict": "PASS",
+ "true_coverage_pct": 93.7,
+ "all_floor_coverage_pct": 93.6
+}

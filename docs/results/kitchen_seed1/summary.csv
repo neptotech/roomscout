@@ -1,0 +1,2 @@
+run,stop_reason,sim_time_s,reachable_coverage_pct,all_floor_coverage_pct,unseen_allowed_m2,unseen_all_m2,room_floor_m2,driven_m,time_moving_pct,mean_speed_when_moving,min_clear_object_m,min_clear_fixed_m,collision,goals_reached,goals_failed,goal_changes,objects_detected,objects_in_world,plan_time_avg_s,goals_logged
+kitchen_seed1_20261225_111141,explorer found no reachable frontier,103.9,93.7,93.6,0.84,0.88,13.69,6.7,51.8,0.12,0.32,0.148,,5,0,6,17,4,0.18,0
