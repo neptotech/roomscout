@@ -2,7 +2,7 @@
 Mean Mechanics (Robotics Club, IIT Gandhinagar)
 
 Submission:
-[Demo Video](https://youtu.be/AFIMBAxW1GY),   
+[Demo Video](https://youtu.be/AFIMBAxW1GY), Dockerfile in root; README covers model credit/modifications; RViz config in config/; rqt_graph and TF tree in docs/)
 
 A TurtleBot3 Burger with a noisy 360° LiDAR is dropped somewhere in a room it has never seen.
 It explores on its own, builds a 2D map with slam_toolbox, keeps at least 30 cm from loose
